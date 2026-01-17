@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Espacio Aero 2010</title>
+<style>
+  /* --- ESTÉTICA GENERAL (El núcleo del Frutiger Aero/Wii) --- */
+  :root {
+    --wii-white: #fcfcfc;
+    --aero-fuchsia: #ff00cc;
+    --aero-cyan: #00eaff;
+    --glass-border: rgba(255, 255, 255, 0.7);
+    --gloss-highlight: rgba(255, 255, 255, 0.9);
+  }
+
+  body {
+    /* Fondo Frutiger Aero: Cielo brillante con auroras fucsias */
+    background: linear-gradient(135deg, #a0e6ff 0%, #ffffff 50%, #ff99dd 100%);
+    background-attachment: fixed;
+    font-family: 'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    color: #444;
+    /* Cursor estilo Wii (opcional, si no te gusta bórralo) */
+    cursor: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAdUExURQAAAP////8A//8AAAD/AAB/AAC/AAAAAP///wAAAGWvO28AAAAIdFJOUwAgQYGu4f/Fk8c75AAAAHhJREFUOMu100sSgCAMRFFFRUbE/a/bLgyEIgMH1k0b+jWTafrI5iG4y0B8C5AbgP7LzXqfIGc5CQH3oY6I3h5yCqGg7yHhEILtQGgQ4t1AWBBybSDqf0D1tYF4f28gnjEQjxgIRwyEcwbiFQNxF0I+t4+eC540Hw4H6gAFAAAAAElFTkSuQmCC'), auto;
+  }
+
+  /* El contenedor principal (estilo ventana de vidrio flotante) */
+  .main-container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: rgba(252, 252, 252, 0.6); /* Blanco translúcido */
+    backdrop-filter: blur(10px); /* Efecto de vidrio esmerilado */
+    border-radius: 30px;
+    border: 3px solid var(--wii-white);
+    /* Sombra exterior fucsia y brillo interior blanco */
+    box-shadow: 
+      0 10px 25px rgba(255, 0, 204, 0.3),
+      inset 0 2px 5px var(--gloss-highlight);
+    padding: 25px;
+    overflow: hidden; /* Para que los bordes redondeados contengan todo */
+  }
+
+  /* --- HEADER --- */
+  .header {
+    background: linear-gradient(to bottom, var(--aero-fuchsia) 0%, #c4009d 100%);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    border: 2px solid var(--gloss-highlight);
+    box-shadow: inset 0 5px 10px rgba(255,255,255,0.5);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 25px;
+  }
+
+  /* El efecto de brillo superior en el header */
+  .header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.1) 100%);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 2.5em;
+    letter-spacing: 1px;
+  }
+
+  /* --- ESTRUCTURA DE COLUMNAS (MySpace Layout) --- */
+  .content-wrapper {
+    display: flex;
+    gap: 25px;
+  }
+
+  /* Sidebar Izquierda */
+  .sidebar {
+    flex: 1;
+    min-width: 250px;
+  }
+
+  /* Contenido Principal Derecha */
+  .main-content {
+    flex: 2.5;
+  }
+
+  /* --- MÓDULOS Y CAJAS (Estilo botones de Wii) --- */
+  .module-box {
+    background: var(--wii-white);
+    border-radius: 25px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 3px solid #eee;
+    /* El brillo característico de Wii/Aero */
+    box-shadow: 
+      0 5px 15px rgba(0,0,0,0.05),
+      inset 0 3px 5px rgba(255,255,255,1),
+      0 0 10px rgba(255, 0, 204, 0.2); /* Resplandor fucsia suave */
+    position: relative;
+  }
+
+  .module-title {
+    color: var(--aero-fuchsia);
+    font-size: 1.2em;
+    margin-top: 0;
+    border-bottom: 2px solid rgba(255, 0, 204, 0.2);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+  }
+
+  /* --- ESTILOS ESPECÍFICOS DEL SIDEBAR --- */
+  .profile-pic-container {
+    width: 180px;
+    height: 180px;
+    background: white;
+    border-radius: 50%; /* Círculo perfecto */
+    border: 4px solid var(--aero-fuchsia);
+    margin: 0 auto 20px auto;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 0, 204, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8em;
+    color: #999;
+    text-align: center;
+  }
+
+  .profile-pic-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .status-online {
+    color: var(--aero-fuchsia);
+    font-weight: bold;
+    text-align: center;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .status-online::before {
+    content: '✨'; /* Un pequeño brillo */
+    margin-right: 5px;
+  }
+
+
+  /* --- ESTILOS DE LOS MENSAJES (Burbujas de chat brillantes) --- */
+  .message-bubble {
+    background: linear-gradient(to bottom, #ffffff 0%, #f4f4f4 100%);
+    border-radius: 25px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid #fff;
+    box-shadow: 
+      0 4px 8px rgba(0,0,0,0.05),
+      inset 0 2px 3px rgba(255,255,255,1),
+      0 0 8px rgba(0, 234, 255, 0.3); /* Un toque de resplandor cian */
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  /* Efecto al pasar el mouse sobre un mensaje */
+  .message-bubble:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 
+      0 8px 15px rgba(0,0,0,0.1),
+      inset 0 2px 3px rgba(255,255,255,1),
+      0 0 15px rgba(255, 0, 204, 0.5); /* El resplandor cambia a fucsia */
+  }
+
+  .message-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+  }
+
+  .message-user {
+    font-weight: bold;
+    color: var(--aero-fuchsia);
+  }
+
+  .message-date {
+    color: #999;
+    font-size: 0.8em;
+  }
+
+  .message-body {
+    line-height: 1.5;
+    font-size: 1.05em;
+  }
+
+  /* Para móviles */
+  @media (max-width: 768px) {
+    .content-wrapper {
+      flex-direction: column;
+    }
+    .sidebar, .main-content {
+      flex: 1;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="main-container">
+    
+    <div class="header">
+      <h1>Canal de Mensajes de YASPG</h1>
+    </div>
+
+    <div class="content-wrapper">
+
+      <div class="sidebar">
+        <div class="module-box">
+          <h3 class="module-title">Perfil</h3>
+          <div class="profile-pic-container">
+            <img src="hhttps://i.imgur.com/H1DYoIX.jpeg" alt="Mii Placeholder" style="width:80%; height:auto; opacity: 0.7;">
+            </div>
+          <span class="status-online">¡Conectado desde iPod</span>
+          <p style="text-align: center;">Me gusta estar sólo, escuchar la música en mis oídos, salir a fumar con todos mis amigos, así la vida sí tiene sentido</p>
+        </div>
+
+        <div class="module-box">
+           <h3 class="module-title">Enlaces Wii</h3>
+           <ul style="list-style-type: none; padding: 0;">
+               <li style="margin-bottom: 10px; padding: 5px; background: #fff; border-radius: 15px; text-align: center; border: 2px solid #f0f0f0;">Canal Mii</li>
+               <li style="margin-bottom: 10px; padding: 5px; background: #fff; border-radius: 15px; text-align: center; border: 2px solid #f0f0f0;">Canal Tiempo</li>
+               <li style="padding: 5px; background: var(--aero-fuchsia); color: white; border-radius: 15px; text-align: center; font-weight: bold;">Mis Mensajes</li>
+           </ul>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="module-box" style="background: rgba(255,255,255,0.8);">
+          <h3 class="module-title">TURN iT UP!</h3>
+          
+          <p>Qué onda! Qué hacen? Pues yo aquí un poco ansioso y feliz porque ya en muy poco tiempo saldrá ésta canción que amo y que ha estado un poco oculta desde hace tiempo. Los amo mucho MOTHERFUCKERS! </p>
+          
+          <hr style="border: 0; border-top: 1px solid rgba(255,0,204,0.2); margin: 20px 0;">
+         <div class="message-bubble">
+            <div class="message-header">
+              <span class="message-user">YASPG</span>
+              <span class="message-date">16/05/2010 - 4:20 PM</span>
+            </div>
+            <div class="message-body">
+           AYER TU AMIGUITO ME TIRÓ AL DM
+            </div>
+          </div>
+          <div class="message-bubble">
+            <div class="message-header">
+              <span class="message-user">YASPG</span>
+              <span class="message-date">15/05/2010 - 10:30 AM</span>
+            </div>
+            <div class="message-body">
+              Dile que estoy sólo si ésta noche quiere verme 😏😏😏  
+            </div>
+          </div>
+    <div class="message-bubble">
+            <div class="message-header">
+              <span class="message-user">YASPG</span>
+              <span class="message-date">15/05/2010 - 10:30 AM</span>
+            </div>
+            <div class="message-body">
+              No quiere decir que yo termine enamorado #LOL 😂😳😘 
+            </div>
+          </div>
+    <div class="message-bubble">
+            <div class="message-header">
+              <span class="message-user">YASPG</span>
+              <span class="message-date">15/05/2010 - 10:30 AM</span>
+            </div>
+            <div class="message-body">
+             AVÍSALE CON TIEMPO SI ME NOTA UN POCO RARO  
+            </div>
+          </div>
+    <div class="message-bubble">
+            <div class="message-header">
+              <span class="message-user">YASPG</span>
+              <span class="message-date">15/05/2010 - 10:32AM</span>
+            </div>
+            <div class="message-body">
+              QUIERO SENTIRLO, ME ENCANTA EL PELIGRO 😍
+            </div>
+          </div>
+    <div class="message-bubble">
+            <div class="message-header">
+              <span class="message-user">YASPG</span>
+              <span class="message-date">15/05/2010 - 10:33 AM</span>
+            </div>
+            <div class="message-body">
+              Veo su cara y siento cómo acaba conmigo 😳🫠🥵🤤 
+            </div>
+          </div>
+    <div class="message-bubble">
+            <div class="message-header">
+              <span class="message-user">YASPG</span>
+              <span class="message-date">15/05/2010 - 10:33 AM</span>
+            </div>
+            <div class="message-body">
+              QUIERO SENTIRLO ME ENCANTA EL DESCONTROL!!!!
+            </div>
+          </div>
+    <div class="message-bubble">
+            <div class="message-header">
+              <span class="message-user">YASPG</span>
+              <span class="message-date">15/05/2010 - 10:35 AM</span>
+            </div>
+            <div class="message-body">
+              I wanna, wanna, wanna, wanna- 
+            </div>
+          </div>
+    <div class="message-bubble">
+            <div class="message-header">
+              <span class="message-user">YASPG</span>
+              <span class="message-date">15/05/2010 - 10:30 AM</span>
+            </div>
+            <div class="message-body">
+             HEY DJ, JUST TURN IT UPPPPP!!!!!!! 😎🥳🎼
+            </div>
+          </div>
+          </div>
+      </div>
+
+    </div> </div> <div style="text-align: center; margin-top: 20px; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.3); font-size: 0.8em;">
+      Volver al Menú de Wii • Opciones • 2010 Aero Design
+  </div>
+
+</body>
+</html>
